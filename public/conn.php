@@ -2,15 +2,15 @@
 date_default_timezone_set('Asia/Jakarta');
 
 //MYSQL CON1
-define('HOST','localhost');
-define('USER','root');
-define('PASS','');
+define('HOST','10.130.223.26');
+define('USER','painting');
+define('PASS','Pirelli007');
 define('DB1', 'pcs');
 
 //MYSQL CON2
-define('HOST1','localhost');
-define('USER1','root');
-define('PASS1','');
+define('HOST1','10.130.223.26');
+define('USER1','painting');
+define('PASS1','Pirelli007');
 define('DB2', 'pcs');
 
 //SQLSERVER CON
