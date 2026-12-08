@@ -77,7 +77,7 @@
                         <tr>
                             <td></td>
                             <td></td>
-                            <td></td>
+                            <td><strong>TOTAL</strong></td>
                             <td></td>
                             <td></td>
                             <td></td>
@@ -156,8 +156,6 @@
                 },
                 'footerCallback': function(row, data, start, end, display) {
                     var api = this.api();
-                    var data;
-
                     var intVal = function(i) {
                         return typeof i === 'string' ?
                             i.replace(/[\,]/g, '') * 1 :
@@ -173,8 +171,8 @@
                         totalRe += intVal(d.REBoiacca);
                     }
 
-                    $(api.column(3).footer()).html(totalNormal + ' (Jumlah)');
-                    $(api.column(10).footer()).html(totalRe + ' (REBoiacca)');
+                    $(api.column(3).footer()).html('<strong>' + totalNormal + '</strong>');
+                    $(api.column(10).footer()).html('<strong>' + totalRe + '</strong>');
                 },
                 'columns': [
                     { data: 'MCH' },
