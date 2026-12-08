@@ -45,6 +45,15 @@ if($searchPark != ''){
     $searchQuery .= " and (SLOT like '%".$searchPark."%' ) ";
 }
 
+// Only allow real database columns for ordering. Display-only columns such as
+// REBoiacca are calculated below and do not exist in the view.
+$orderColumns = array(
+    'MCH', 'IP_CODE', 'MAT_DESC', 'AMOUNT', 'SLOT', 'TROLLEY',
+    'PRINT_OUT', 'USERNAME', 'GROUP_PAINT', 'SHIFT', 'RE'
+);
+$columnName = in_array($columnName, $orderColumns, true) ? $columnName : 'PRINT_OUT';
+$columnSortOrder = strtolower($columnSortOrder) === 'asc' ? 'asc' : 'desc';
+
 
 ## Total number of records without filtering
 $sel = mysqli_query($con,"select count(*) as allcount from v_tbl_allprint");
@@ -65,19 +74,22 @@ while ($row = mysqli_fetch_assoc($empRecords)) {
     $reId = trim((string) ($row['RE'] ?? ''));
     $isRe = $reId !== '' && $reId !== '0';
     $amount = (int) ($row['AMOUNT'] ?? 0);
+    // New views expose the RE quantity in RE; older views expose the source
+    // painting id in RE and leave the quantity in AMOUNT.
+    $reAmount = $isRe ? ($amount > 0 ? $amount : (int) $row['RE']) : 0;
 
     $data[] = array(
     		"MCH"=>$row['MCH'],
     		"IP_CODE"=>$row['IP_CODE'],
     		"MAT_DESC"=>$row['MAT_DESC'],
 		"AMOUNT"=>$isRe ? 0 : $amount,
-    		"SLOT"=>$row['SLOT'],
-    		"TROLLEY"=>$row['TROLLEY'],
+    		"SLOT"=>$row['SLOT'] ?? '',
+    		"TROLLEY"=>$row['TROLLEY'] ?? ($row['tr_code'] ?? ''),
     		"PRINT_OUT"=>$row['PRINT_OUT'],
     		"USERNAME"=>$row['USERNAME'],
     		"GROUP_PAINT"=>$row['GROUP_PAINT'],
     		"SHIFT"=>$row['SHIFT'],
-		"REBoiacca"=>$isRe ? $amount : 0,
+		"REBoiacca"=>$reAmount,
 	);
 }
 
