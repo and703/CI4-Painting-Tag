@@ -32,9 +32,9 @@ class Database extends Config
      */
     public $default = [
         'DSN'      => '',
-        'hostname' => '10.130.223.26',
-        'username' => 'painting',
-        'password' => 'Pirelli007',
+        'hostname' => 'localhost',
+        'username' => 'root',
+        'password' => '',
         'database' => 'pcs',
         'DBDriver' => 'MySQLi',
         'DBPrefix' => '',
