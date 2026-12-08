@@ -7,7 +7,7 @@ use CodeIgniter\Model;
 class M_Report_paint extends Model
 {
     //table = deklarasikan nama tabel yg akan dipanggil
-    protected $v_tbl_allprint_status = "v_tbl_allprint_status";
+    protected $v_tbl_allprint_status = "v_tbl_allprint";
     
     
     //inconstruct

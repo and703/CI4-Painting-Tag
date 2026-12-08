@@ -46,13 +46,13 @@ class Report_paint extends BaseController
 			$matdesc=isset($v->MAT_DESC)?($v->MAT_DESC):'';
 			$jumlah=isset($v->AMOUNT)?($v->AMOUNT):'';
 			$parkir=isset($v->SLOT)?($v->SLOT):'';
-			$parkir=isset($v->TROLLEY)?($v->TROLLEY):'';
+			$trolley=isset($v->TROLLEY)?($v->TROLLEY):'';
 			$printout=isset($v->PRINT_OUT)?($v->PRINT_OUT):'';
 		
 			$operator=isset($v->USERNAME)?($v->USERNAME):'';
 			$group=isset($v->GROUP_PAINT)?($v->GROUP_PAINT):'';
 			$shift=isset($v->SHIFT)?($v->SHIFT):'';
-			$shift=isset($v->RE)?($v->RE):'';
+			$re=isset($v->RE)?($v->RE):0;
 		
 			$row = array();
 			$row[] = $no++;	

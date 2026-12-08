@@ -130,7 +130,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
 												<td></td>
 												<td></td>
 												<td></td>
-												<td>Jumlah</td>
+												<td><strong>Total</strong></td>
 												<td></td>
 												<td></td>
 												<td></td>
@@ -234,8 +234,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
 
 
 					"footerCallback": function(row, data, start, end, display) {
-						var api = this.api(),
-							data;
+						var api = this.api();
 
 						// Remove the formatting to get integer data for summation
 						var intVal = function(i) {
@@ -245,28 +244,16 @@ scratch. This page gets rid of all links and provides the needed markup only.
 								i : 0;
 						};
 
-						// Total over all pages
-						total = api
-							.column(api.colReorder.transpose(4))
-							.data()
-							.reduce(function(a, b) {
-								return intVal(a) + intVal(b);
-							}, 0);
+						var pageData = api.rows({ page: 'current' }).data();
+						var normalTotal = 0;
+						var reTotal = 0;
+						for (var i = 0; i < pageData.length; i++) {
+							normalTotal += intVal(pageData[i][4]);
+							reTotal += intVal(pageData[i][11]);
+						}
 
-						// Total over this page
-						pageTotal = api
-							.column(api.colReorder.transpose(4), {
-								page: 'current'
-							})
-							.data()
-							.reduce(function(a, b) {
-								return intVal(a) + intVal(b);
-							}, 0);
-
-						// Update footer
-						$(api.column(api.colReorder.transpose(4)).footer()).html(
-							+ pageTotal + '   Total'
-						);
+						$(api.column(4).footer()).html('<strong>' + normalTotal + ' (Normal)</strong>');
+						$(api.column(11).footer()).html('<strong>' + reTotal + ' (RE)</strong>');
 					},
 
 					//Set column definition initialisation properties.
