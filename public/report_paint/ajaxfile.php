@@ -62,19 +62,23 @@ $empRecords = mysqli_query($con, $empQuery);
 $data = array();
 
 while ($row = mysqli_fetch_assoc($empRecords)) {
+    $reId = trim((string) ($row['RE'] ?? ''));
+    $isRe = $reId !== '' && $reId !== '0';
+    $amount = (int) ($row['AMOUNT'] ?? 0);
+
     $data[] = array(
     		"MCH"=>$row['MCH'],
     		"IP_CODE"=>$row['IP_CODE'],
     		"MAT_DESC"=>$row['MAT_DESC'],
-    		"AMOUNT"=>$row['AMOUNT'],
+		"AMOUNT"=>$isRe ? 0 : $amount,
     		"SLOT"=>$row['SLOT'],
     		"TROLLEY"=>$row['TROLLEY'],
     		"PRINT_OUT"=>$row['PRINT_OUT'],
     		"USERNAME"=>$row['USERNAME'],
     		"GROUP_PAINT"=>$row['GROUP_PAINT'],
     		"SHIFT"=>$row['SHIFT'],
-    		"RE"=>$row['RE'],
-    	);
+		"REBoiacca"=>$isRe ? $amount : 0,
+	);
 }
 
 ## Response

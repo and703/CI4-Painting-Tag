@@ -1,8 +1,8 @@
 <?php
 
-$host = "localhost"; /* Host name */
-$user = "root"; /* User */
-$password = ""; /* Password */
+$host = "10.130.223.26"; /* Host name */
+$user = "painting"; /* User */
+$password = "Pirelli007"; /* Password */
 $dbname = "pcs"; /* Database name */
 
 $con = mysqli_connect($host, $user, $password,$dbname);

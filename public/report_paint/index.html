@@ -169,16 +169,12 @@
                     var totalNormal = 0, totalRe = 0;
                     for (var i = 0; i < pageData.length; i++) {
                         var d = pageData[i];
-                        if (d.RE == null || d.RE == 0) {
-                            totalNormal += intVal(d.AMOUNT);
-                        } else {
-                            totalRe += intVal(d.AMOUNT);
-                        }
+                        totalNormal += intVal(d.AMOUNT);
+                        totalRe += intVal(d.RE);
                     }
 
-                    $(api.column(2).footer()).html(totalNormal + ' (Normal)');
-                    $(api.column(3).footer()).html(totalRe + ' (RE)');
-                    $(api.column(4).footer()).html((totalNormal - totalRe) + ' (Total)');
+                    $(api.column(3).footer()).html(totalNormal + ' (Jumlah)');
+                    $(api.column(10).footer()).html(totalRe + ' (REBoiacca)');
                 },
                 'columns': [
                     { data: 'MCH' },
@@ -191,7 +187,7 @@
                     { data: 'USERNAME' },
                     { data: 'GROUP_PAINT' },
                     { data: 'SHIFT' },
-                    { data: 'RE' },
+                    { data: 'REBoiacca' },
                 ]
             });
 
